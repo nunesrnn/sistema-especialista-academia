@@ -4,8 +4,8 @@ import os
 class CarregadorBaseConhecimento:
     def __init__(self, base_dir="src/base_conhecimento"):
         self.base_dir = base_dir
-        self.fatos_path = os.path.join(base_dir, "fatos.json")
-        self.regras_path = os.path.join(base_dir, "regras.json")
+        self.fatos_path = os.path.join(base_dir, "facts.json")
+        self.regras_path = os.path.join(base_dir, "rules.json")
 
     def carregar_fatos(self):
         try:
