@@ -1,4 +1,4 @@
-# Sistema Especialista de Recomendação de Planos de Academia
+
 # Sistema Especialista de Recomendação de Plano para uma Academia
 
 ## 1\. Descrição do Projeto
