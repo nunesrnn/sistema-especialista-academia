@@ -2,7 +2,10 @@ import json
 import os
 
 class CarregadorBaseConhecimento:
-    def __init__(self, base_dir="src/base_conhecimento"):
+    def __init__(self, base_dir=None):
+        if base_dir is None:
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+
         self.base_dir = base_dir
         self.fatos_path = os.path.join(base_dir, "facts.json")
         self.regras_path = os.path.join(base_dir, "rules.json")
