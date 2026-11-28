@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitSystem – Qual plano é ideal para você?</title>
+  <style>
+    :root {
+      --cinza: #3f4449;
+      --texto: #24292e;
+      --texto-2: #62686e;
+      --caixa: #f2f3f4;
+      --linha: #d3d6d9;
+      --erro: #b3261e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--texto);
+      background: #fff;
+    }
+
+    .barra {
+      padding: 13px 40px;
+      background: var(--cinza);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pagina {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 40px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--texto-2);
+    }
+
+    /* perguntas */
+
+    .pergunta {
+      min-width: 0;
+      margin: 24px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .pergunta legend,
+    .pergunta .titulo {
+      display: block;
+      margin-bottom: 8px;
+      padding: 0;
+      font-weight: 600;
+    }
+
+    .opcoes label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 18px 6px 0;
+      cursor: pointer;
+    }
+
+    .opcoes.uma-por-linha label {
+      display: flex;
+    }
+
+    input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--cinza);
+    }
+
+    .valor input {
+      width: 150px;
+      padding: 7px 10px;
+      border: 1px solid #aab0b6;
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    .erro {
+      margin: 2px 0 0;
+      color: var(--erro);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .com-erro legend,
+    .com-erro .titulo {
+      color: var(--erro);
+    }
+
+    .com-erro .valor input {
+      border-color: var(--erro);
+    }
+
+    .aviso {
+      margin: 20px 0 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--erro);
+      background: #fbeceb;
+      color: var(--erro);
+      font-weight: 600;
+      scroll-margin-top: 16px;
+    }
+
+    .acoes {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--cinza);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2b2f33;
+    }
+
+    .acoes a {
+      color: var(--texto-2);
+    }
+
+    .rodape {
+      margin: 40px 0 0;
+      font-size: 14px;
+      color: var(--texto-2);
+    }
+
+    /* resultado */
+
+    .resultado {
+      padding: 20px 24px;
+      border-left: 5px solid var(--cinza);
+      background: var(--caixa);
+      scroll-margin-top: 16px;
+    }
+
+    .resultado h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--texto-2);
+    }
+
+    .plano {
+      margin: 2px 0 0;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .preco {
+      margin: 4px 0 14px;
+    }
+
+    .certeza {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .trilho {
+      flex: 1;
+      height: 10px;
+      border-radius: 5px;
+      background: #d8dbde;
+      overflow: hidden;
+    }
+
+    .trilho span {
+      display: block;
+      height: 100%;
+      background: var(--cinza);
+    }
+
+    .resultado h3 {
+      margin: 20px 0 6px;
+      font-size: 16px;
+    }
+
+    .resultado ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .resultado li {
+      margin: 6px 0;
+    }
+
+    .pequeno {
+      font-size: 14px;
+      color: var(--texto-2);
+    }
+
+    details {
+      margin-top: 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 8px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 5px 10px 5px 0;
+      border-bottom: 1px solid var(--linha);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    td:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 860px) {
+      .barra {
+        padding: 12px 20px;
+      }
+
+      .pagina {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 20px 20px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+{% macro opcao(campo, valor, texto) %}
+  <label><input type="radio" name="{{ campo }}" value="{{ valor }}"{{ " checked" if respostas.get(campo) == valor|string }}> {{ texto }}</label>
+{% endmacro %}
+
+{% macro mensagem(campo) %}
+  {% if erros[campo] %}<p class="erro">{{ erros[campo] }}</p>{% endif %}
+{% endmacro %}
+
+{% macro sim_ou_nao(campo) %}
+  <div class="opcoes">
+    {{ opcao(campo, "sim", "Sim") }}
+    {{ opcao(campo, "nao", "Não") }}
+  </div>
+  {{ mensagem(campo) }}
+{% endmacro %}
+
+<div class="barra">FitSystem</div>
+
+<div class="pagina">
+  <main>
+    <h1>Qual o melhor plano para você?</h1>
+    <p class="sub">Responda as perguntas e o sistema irá indicar um plano, mostrando o porquê.</p>
+
+    {% if erros %}
+      <p class="aviso" id="resposta">
+        {% if erros|length == 1 %}Ainda falta corrigir 1 pergunta.{% else %}Faltam corrigir {{ erros|length }} perguntas.{% endif %}
+        O que falta está escrito embaixo de cada uma.
+      </p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('pagina') }}#resposta">
+      <fieldset class="pergunta{{ ' com-erro' if erros.objetivo }}">
+        <legend>Qual é o seu objetivo?</legend>
+        <div class="opcoes">
+          {% for valor, texto in objetivos.items() %}{{ opcao("objetivo", valor, texto) }}{% endfor %}
+        </div>
+        {{ mensagem("objetivo") }}
+      </fieldset>
+
+      <fieldset class="pergunta{{ ' com-erro' if erros.frequencia_semanal }}">
+        <legend>Quantos dias por semana você pretende treinar?</legend>
+        <div class="opcoes">
+          {% for n in range(1, 8) %}{{ opcao("frequencia_semanal", n, n) }}{% endfor %}
+        </div>
+        {{ mensagem("frequencia_semanal") }}
+      </fieldset>
+
+      <fieldset class="pergunta{{ ' com-erro' if erros.horario_preferido }}">
+        <legend>Qual horário é mais adequado para você realizar os treinos?</legend>
+        <div class="opcoes uma-por-linha">
+          {% for valor, texto in horarios.items() %}{{ opcao("horario_preferido", valor, texto) }}{% endfor %}
+        </div>
+        {{ mensagem("horario_preferido") }}
+      </fieldset>
+
+      <div class="pergunta{{ ' com-erro' if erros.orcamento_maximo }}">
+        <label class="titulo" for="orcamento">Qual valor você pode pagar mensalmente?</label>
+        <div class="valor">
+          R$ <input id="orcamento" name="orcamento_maximo" inputmode="decimal" autocomplete="off"
+                    placeholder="0,00" value="{{ respostas.get('orcamento_maximo', '') }}">
+        </div>
+        {{ mensagem("orcamento_maximo") }}
+      </div>
+
+      <fieldset class="pergunta{{ ' com-erro' if erros.quer_aulas_coletivas }}">
+        <legend>Teria interesse em aulas coletivas (spinning, dança, yoga)?</legend>
+        {{ sim_ou_nao("quer_aulas_coletivas") }}
+      </fieldset>
+
+      <fieldset class="pergunta{{ ' com-erro' if erros.quer_convidados }}">
+        <legend>Quer poder levar amigos para treinar com você?</legend>
+        {{ sim_ou_nao("quer_convidados") }}
+      </fieldset>
+
+      <fieldset class="pergunta{{ ' com-erro' if erros.aceita_ajuste_orcamento }}">
+        <legend>O plano mais barato custa {{ menor_preco|reais }}. Caso o seu orçamento seja inferior a esse valor, você gostaria de aumentar-lo?</legend>
+        {{ sim_ou_nao("aceita_ajuste_orcamento") }}
+      </fieldset>
+
+      <div class="acoes">
+        <button type="submit">Ver meu plano</button>
+        <a href="{{ url_for('pagina') }}">Limpar respostas</a>
+      </div>
+    </form>
+
+    <p class="rodape">Protótipo de sistema especialista. A base tem ao todo {{ total_regras }} regras e {{ planos|length }} planos.</p>
+  </main>
+
+  <aside class="resultado"{% if r %} id="resposta"{% endif %}>
+    <h2>Plano recomendado</h2>
+
+    {% if not r %}
+      <p>Responda às perguntas e clique em <b>Ver meu plano</b>. O resultado aparecerá aqui.</p>
+      <h3>Planos da academia</h3>
+      <ul>
+        {% for linha in planos %}
+          <li>
+            <b>{{ linha.plano|nome_curto }}</b>, {{ linha.plano.preco_mensal|reais }} por mês<br>
+            <span class="pequeno">{{ linha.plano|descricao }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+
+    {% else %}
+      {% if r.status == "sucesso" %}
+        {% set p = r.plano_recomendado %}
+        <p class="plano">{{ p|nome_curto }}</p>
+        <p class="preco">
+          {{ p.preco_mensal|reais }} por mês,
+          {% if p.taxa_adesao %}adesão de {{ p.taxa_adesao|reais }}{% else %}sem taxa de adesão{% endif %}
+        </p>
+        <div class="certeza">
+          Certeza {{ r.certeza|porcento }}
+          <div class="trilho"><span style="width: {{ r.certeza * 100 }}%"></span></div>
+        </div>
+        <p class="pequeno">Calculada pelo motor a partir da certeza de cada regra usada.</p>
+
+      {% elif r.status == "sem_conclusao" %}
+        <p class="plano">Sem recomendação</p>
+        <p class="preco">{{ r.motivo_inconclusao }}</p>
+        {% if sugestao %}
+          <p>Com {{ sugestao.preco_mensal|reais }} por mês, o {{ sugestao|nome_curto }} passa a atender.</p>
+        {% endif %}
+
+      {% else %}
+        <p class="plano">Não deu pra avaliar</p>
+        <p class="preco">{{ r.motivo_inconclusao }}</p>
+      {% endif %}
+
+      <h3>Regras que o sistema usou</h3>
+      <ul>
+        {% for regra in regras %}
+          <li>
+            <b>{{ regra.id }}</b> {{ regra.descricao }} <span class="pequeno">({{ regra.certeza|porcento }})</span>
+            {% if regra.decisiva %}<br><b>Foi essa regra que definiu o plano.</b>{% endif %}
+          </li>
+        {% else %}
+          <li>Nenhuma regra foi usada.</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Os planos</h3>
+      <ul>
+        {% for linha in planos %}
+          <li>
+            <b>{{ linha.plano|nome_curto }}</b>:
+            {% if linha.situacao == "indicado" %}recomendado
+            {% elif linha.situacao == "atende" %}também atende
+            {% elif linha.situacao == "descartado" %}descartado
+            {% else %}não avaliado{% endif %}
+            {% for m in linha.motivos %}
+              <br><span class="pequeno">{{ m.regra_id }}: {{ m.descricao }}</span>
+            {% endfor %}
+          </li>
+        {% endfor %}
+      </ul>
+
+      <details>
+        <summary>Ver fatos usados pelo motor</summary>
+        <table>
+          <tr><th>Fato</th><th>Valor</th><th>De onde veio</th></tr>
+          {% for fato, valor in r.fatos_considerados.items() %}
+            <tr><td>{{ fato }}</td><td>{{ valor|valor }}</td><td>sua resposta</td></tr>
+          {% endfor %}
+          {% for fato, d in r.fatos_derivados.items() %}
+            <tr><td>{{ fato }}</td><td>{{ d.valor|valor }}</td><td>regra {{ d.regra }}</td></tr>
+          {% endfor %}
+        </table>
+      </details>
+    {% endif %}
+  </aside>
+</div>
+
+</body>
+</html>
